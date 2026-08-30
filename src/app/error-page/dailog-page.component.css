@@ -1,0 +1,48 @@
+mat-dialog-content {
+  padding: 16px 20px;
+}
+
+/* Title styling */
+mat-dialog-content h2.accent {
+  margin: 0 0 12px 0;
+  font-weight: 600;
+  color: #3f51b5; /* accent color */
+}
+
+/* Message + icon container */
+mat-dialog-content div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Message text */
+mat-dialog-content mat-label {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #333;
+}
+
+/* Icon base */
+mat-dialog-content mat-icon {
+  font-size: 22px;
+  width: 22px;
+  height: 22px;
+}
+
+/* Type-based colors */
+mat-icon.success {
+  color: #4caf50; /* green */
+}
+
+mat-icon.error {
+  color: #f44336; /* red */
+}
+
+mat-icon.warning {
+  color: #ff9800; /* orange */
+}
+
+mat-icon.info {
+  color: #2196f3; /* blue */
+}

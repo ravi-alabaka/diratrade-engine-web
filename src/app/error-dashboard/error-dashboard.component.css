@@ -1,0 +1,17 @@
+.dialog-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.icon {
+    font-size: 24px;
+}
+
+.icon.success {
+    color: #4caf50;
+}
+
+.icon.error {
+    color: #f44336;
+}

@@ -1,0 +1,125 @@
+<div class="settings-container">
+
+
+  <mat-card-title>App Settings</mat-card-title>
+  <form [formGroup]="form">
+    <mat-card appearance="outlined">
+      <!-- ================= Execution ================= -->
+      <mat-card-subtitle>Execution</mat-card-subtitle>
+      <mat-card-content>
+        <div formGroupName="execution">
+          <mat-form-field appearance="outline">
+            <mat-label>Mode</mat-label>
+            <input matInput formControlName="mode" readonly>
+          </mat-form-field>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+
+
+    <!-- ================= Smart API ================= -->
+
+    <!-- <mat-card appearance="outlined"> -->
+    <!-- <mat-card-subtitle>AngelOne Smart API</mat-card-subtitle>
+      <mat-card-content>
+        <div formGroupName="smartapi" class="grid">
+
+          <mat-form-field appearance="outline">
+            <mat-label>Client Code</mat-label>
+            <input matInput type="password" formControlName="clientCode">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>PIN</mat-label>
+            <input matInput type="password" formControlName="pin">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>API Key</mat-label>
+            <input matInput type="password" formControlName="apiKey">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>TOTP</mat-label>
+            <input matInput type="password" formControlName="totp">
+          </mat-form-field>
+
+        </div>
+      </mat-card-content>
+    </mat-card> -->
+
+    <mat-card appearance="outlined">
+      <!-- ================= Kite Connect ================= -->
+      <mat-card-subtitle>Kite Connect</mat-card-subtitle>
+      <mat-card-content>
+        <div formGroupName="kiteconnect" class="grid">
+          <mat-form-field appearance="outline">
+            <mat-label>Client Code</mat-label>
+            <input matInput type="password" formControlName="clientCode">
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>API Key</mat-label>
+            <input matInput type="password" formControlName="apiKey">
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Secret Key</mat-label>
+            <input matInput type="password" formControlName="secretKey">
+          </mat-form-field>
+        </div>
+        <mat-card-actions>
+          <button padding matButton="elevated" mat-raised-button color="primary" (click)="getLoginURL()">
+            Login to Kite
+          </button>
+        </mat-card-actions>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- ================= Chartink ================= -->
+    <!-- <mat-card appearance="outlined">
+      <mat-card-content>
+        <mat-card-subtitle>ChartInk</mat-card-subtitle>
+
+        <div formGroupName="chartink">
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Cookie</mat-label>
+            <textarea matInput rows="3" formControlName="cookie"></textarea>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>XSRF Token</mat-label>
+            <textarea matInput rows="3" formControlName="xsrfToken"></textarea>
+          </mat-form-field>
+
+        </div>
+      </mat-card-content>
+    </mat-card> -->
+
+    <!-- ================= Scanner ================= -->
+    <!-- <mat-card appearance="outlined">
+      <mat-card-subtitle>ChartInk</mat-card-subtitle>
+      <mat-card-content>
+        <div formGroupName="scanner">
+          <mat-slide-toggle formControlName="enabled">
+            Scanner Enabled
+          </mat-slide-toggle>
+        </div>
+      </mat-card-content>
+    </mat-card> -->
+
+    <!-- ================= Actions ================= -->
+    <!-- <mat-card appearance="outlined">
+        <mat-card-footer>
+          <mat-card-actions align="end">
+
+            <button style="width:25%" mat-raised-button color="warn" (click)="cancel()">
+              Cancel
+            </button>
+          </mat-card-actions>
+        </mat-card-footer>
+      </mat-card> -->
+
+  </form>
+
+</div>

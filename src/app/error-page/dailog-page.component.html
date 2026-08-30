@@ -1,0 +1,11 @@
+<mat-dialog-content>
+    <h2 class="accent">{{data.title}}</h2>
+    <div class="dialog-row">
+        <mat-icon color="primary"  [ngClass]="data.type">{{ data.icon || 'info' }}</mat-icon>
+        <mat-label>{{data.msg}}</mat-label>
+    </div>
+</mat-dialog-content>
+<mat-dialog-actions>
+    <button mat-raised-button color="warn" (click)="onOkClick()">OK</button>
+    <button mat-raised-button *ngIf="data.showCancel" color="accent" (click)="onCloseClick()">CANCEL</button>
+</mat-dialog-actions>

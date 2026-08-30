@@ -1,0 +1,343 @@
+<div class="dashboard-grid">
+
+    <!-- ?? APP STATE SUMMARY -->
+    <!-- ?? APP STATE -->
+    <mat-card class="app-state-card">
+        <div class="state-grid">
+
+            <div>
+                <h4>Mode</h4>
+                <h2>{{ appState?.mode }}</h2>
+				
+            </div>
+
+            <div>
+                <h4>Status</h4>
+                <mat-icon *ngIf=" appState && appState?.status === 'OK'" class="icon-ok">
+                    check_circle
+                </mat-icon>
+
+                <mat-icon *ngIf="!appState || appState?.status === 'NOK'" class="icon-nok">
+                    block
+                </mat-icon>
+				<h3>{{ appState?.upTime }}</h3>
+            </div>
+
+            <div>
+                <h4>Active Stocks</h4>
+                <h2>{{ appState?.numberOfActiveStocks }}</h2>
+            </div>
+            <div>
+                <h4>Orders Today</h4>
+                <h2>{{ appState?.numberOfOrdersPlacedToday }}</h2>
+            </div>
+            <div>
+                <h4>Open Positions</h4>
+                <h2>{{ appState?.numberOfOpenPositons }}</h2>
+            </div>
+            <div>
+                <h4>Closed Positions</h4>
+                <h2>{{ appState?.numberOfPositionsClosedToday }}</h2>
+            </div>
+            <div style="letter-spacing: inherit;">
+                <h4>PnL (Realized)</h4>
+                <h2>
+                    <span [ngClass]="{
+            'profit': (appState?.totalPnLRealized ?? 0) > 0,
+            'loss': (appState?.totalPnLRealized ?? 0) < 0
+        }">
+
+                        {{ (appState?.totalPnLRealized ?? 0) | currency:'INR':'symbol':'1.2-2' }}
+                    </span>
+                </h2>
+            </div>
+
+            <div style="letter-spacing: inherit;">
+                <h4>PnL (Unrealized)</h4>
+                <h2>
+                    <span class="live-pnl" [ngClass]="{
+                'profit': (appState?.totalPnLUnrealized ?? 0) > 0,
+                'loss': (appState?.totalPnLUnrealized ?? 0) < 0
+              }">
+
+                        {{ (appState?.totalPnLUnrealized ?? 0) | currency:'INR':'symbol':'1.2-2' }}
+                    </span>
+                </h2>
+            </div>
+        </div>
+    </mat-card>
+
+
+    <!-- ?? SCHEDULERS -->
+    <mat-card class="app-state-card">
+        <h2>System Schedulers</h2>
+
+        <div class="scheduler-grid">
+
+            <!-- Market Data -->
+            <div class="scheduler-item">
+                <div class="status-row">
+                    <h3>Market Data</h3>
+                    <div class="status-group">
+                        <mat-slide-toggle [ngClass]="appState?.marketData?.running ? 'toggle-on' : 'toggle-off'"
+                            disabled [checked]="appState?.marketData?.running">
+
+                        </mat-slide-toggle>
+                        <span class="status-label"
+                            [ngClass]="appState?.marketData?.running ? 'status-live' : 'status-stopped'">
+
+                            {{ appState?.marketData?.running ? 'ON' : 'OFF' }}
+
+                        </span>
+                    </div>
+                </div>
+
+                <p>
+                    Last Run:
+                    {{ appState?.marketData?.lastRunTime | date:'mediumTime' }}
+                </p>
+
+                <p>
+                    Delay: {{ appState?.marketData?.delayMs }} ms
+                </p>
+
+                <p *ngIf="appState?.marketData?.error" class="lightred">
+                    Error: {{ appState?.marketData?.error }}
+                </p>
+            </div>
+
+
+            <!-- Broker Sync -->
+            <div class="scheduler-item">
+
+                <div class="status-row">
+                    <h3>Broker Sync</h3>
+                    <div class="status-group">
+                        <mat-slide-toggle [ngClass]="appState?.brokerSync?.running ? 'toggle-on' : 'toggle-off'"
+                            disabled [checked]="appState?.brokerSync?.running">
+
+                        </mat-slide-toggle>
+                        <span class="status-label"
+                            [ngClass]="appState?.brokerSync?.running ? 'status-live' : 'status-stopped'">
+
+                            {{ appState?.brokerSync?.running ? 'ON' : 'OFF' }}
+
+                        </span>
+                    </div>
+                </div>
+
+
+                <p>
+                    Last Run:
+                    {{ appState?.brokerSync?.lastRunTime | date:'mediumTime' }}
+                </p>
+
+                <p>
+                    Delay: {{ appState?.brokerSync?.delayMs }} ms
+                </p>
+
+                <p *ngIf="appState?.brokerSync?.error" class="lightred">
+                    Error: {{ appState?.brokerSync?.error }}
+                </p>
+            </div>
+
+
+            <!-- Scanner -->
+            <div class="scheduler-item">
+
+                <div class="status-row">
+                    <h3>Stock Scanner</h3>
+                    <div class="status-group">
+                        <mat-slide-toggle [ngClass]="appState?.scanner?.running ? 'toggle-on' : 'toggle-off'" disabled
+                            [checked]="appState?.scanner?.running">
+
+                        </mat-slide-toggle>
+                        <span class="status-label"
+                            [ngClass]="appState?.scanner?.running ? 'status-live' : 'status-stopped'">
+
+                            {{ appState?.scanner?.running ? 'ON' : 'OFF' }}
+
+                        </span>
+                    </div>
+                </div>
+
+
+                <p>
+                    Last Scan:
+                    {{ appState?.scanner?.lastScanTime | date:'mediumTime' }}
+                </p>
+
+                <p>
+                    Delay: {{ appState?.scanner?.delayMs }} ms
+                </p>
+
+                <p>
+                    Stocks Scanned: {{ appState?.scanner?.stocksScanned }}
+                </p>
+
+                <p *ngIf="appState?.scanner?.error" class="lightred">
+                    Error: {{ appState?.scanner?.error }}
+                </p>
+            </div>
+
+        </div>
+    </mat-card>
+
+
+    <!-- ?? SCANNER OUTPUT -->
+    <mat-card class="app-state-card">
+        <h2>Scanner Output</h2>
+
+        <div *ngIf="appState?.scanner?.stocksScannedToday?.length; else noStocks">
+
+            <p>Total Stocks: {{ appState?.scanner?.stocksScannedToday?.length }}</p>
+
+            <div class="stock-list">
+                <span *ngFor="let stock of appState?.scanner?.stocksScannedToday" class="stock-chip">
+                    {{ stock }}
+                </span>
+            </div>
+
+        </div>
+
+        <ng-template #noStocks>
+            <p>No stocks scanned yet</p>
+        </ng-template>
+    </mat-card>
+
+
+
+
+    <!-- ?? Stock Overview -->
+    <mat-card class="bg-stock">
+        <h2>Stock Overview</h2>
+        <div class="table-container mat-elevation-z8">
+            <table mat-table [dataSource]="stockDS" matSort #stockSort="matSort">
+
+                <!-- Stock -->
+                <ng-container matColumnDef="symbol">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Stock</th>
+                    <td mat-cell *matCellDef="let s">
+                        <strong>{{s.symbol}}</strong>
+                    </td>
+                </ng-container>
+
+                <!-- Price -->
+                <ng-container matColumnDef="price">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Price</th>
+                    <td mat-cell *matCellDef="let s">
+                        {{ s.price | currency:'INR':'symbol':'1.0-2' }}
+                    </td>
+                </ng-container>
+                <ng-container matColumnDef="scanTime">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Scan Time</th>
+                    <td mat-cell *matCellDef="let s">
+                        {{ s.scanTime | date:'HH:mm:ss' }}
+                    </td>
+                </ng-container>
+                <ng-container matColumnDef="candleSize">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Candle size</th>
+                    <td mat-cell *matCellDef="let s">
+                        {{ s.candleSize}}
+                    </td>
+                </ng-container>
+                <!-- Last Tick -->
+                <ng-container matColumnDef="lastTickTime">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Last Tick</th>
+                    <td mat-cell *matCellDef="let s">
+                        {{ s.lastTickTime | date:'HH:mm:ss' }}
+                    </td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="stockColumns"></tr>
+                <tr mat-row *matRowDef="let row; columns: stockColumns;"></tr>
+
+            </table>
+
+            <!-- Pagination -->
+            <mat-paginator #stockPaginator [pageSize]="5" [pageSizeOptions]="[5,10,20]" showFirstLastButtons>
+            </mat-paginator>
+        </div>
+
+
+    </mat-card>
+
+    <!-- ?? Position Overview -->
+    <mat-card class="bg-position">
+        <h2>Position Overview</h2>
+        <div class="table-container mat-elevation-z8">
+            <table mat-table [dataSource]="positionDS" matSort #positionSort="matSort">
+
+                <!-- Stock -->
+                <ng-container matColumnDef="symbol">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Stock</th>
+                    <td mat-cell *matCellDef="let p">
+                        <strong>{{p.symbol}}</strong>
+                    </td>
+                </ng-container>
+
+                <!-- Quantity -->
+                <ng-container matColumnDef="quantity">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Qty</th>
+                    <td mat-cell *matCellDef="let p">
+                        {{p.quantity}}
+                    </td>
+                </ng-container>
+                <!-- Quantity -->
+                <ng-container matColumnDef="avgPrice">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>AvgPrice</th>
+                    <td mat-cell *matCellDef="let p">
+                        {{p.avgPrice}}
+                    </td>
+                </ng-container>
+
+                <!-- LTP -->
+                <ng-container matColumnDef="currentPrice">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>LTP</th>
+                    <td mat-cell *matCellDef="let p">
+                        {{ p.currentPrice | currency:'INR':'symbol':'1.0-2' }}
+                    </td>
+                </ng-container>
+
+                <!-- PnL -->
+                <ng-container matColumnDef="pnl">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>PnL</th>
+                    <td mat-cell *matCellDef="let p">
+                        <span [ngClass]="{'profit': +p.pnl > 0, 'loss': +p.pnl < 0}">
+                            {{ p.pnl | currency:'INR':'symbol':'1.0-2' }}
+                        </span>
+                        <div>
+                            {{ p?.pnlPercent | number:'1.2-2' }} %
+                        </div>
+                    </td>
+                </ng-container>
+
+                <!-- Stage -->
+                <ng-container matColumnDef="buildStage">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Stage</th>
+                    <td mat-cell *matCellDef="let p">
+                        <span class="badge" [ngClass]="getBuildStageClass(p.buildStage)">
+                            {{ p.buildStage }}
+                        </span>
+                    </td>
+                </ng-container>
+                <ng-container matColumnDef="sltp">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>SLTP</th>
+                    <td mat-cell *matCellDef="let p">
+                        {{ p.sltpInit}} | {{p.sltpCurrent}}
+                    </td>
+                </ng-container>
+                <tr mat-header-row *matHeaderRowDef="positionColumns"></tr>
+                <tr mat-row *matRowDef="let row; columns: positionColumns;"></tr>
+
+            </table>
+            <mat-paginator #positionPaginator [pageSize]="5" [pageSizeOptions]="[5,10,20]" showFirstLastButtons>
+            </mat-paginator>
+        </div>
+
+
+
+
+    </mat-card>
+
+</div>

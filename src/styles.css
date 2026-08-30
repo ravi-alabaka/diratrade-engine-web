@@ -1,0 +1,152 @@
+@import '@angular/material/prebuilt-themes/deeppurple-amber.css';
+
+
+/* ================= ROOT THEME ================= */
+
+:root {
+  --bg-main: #020617;
+  --bg-secondary: #0b1220;
+
+  --card-bg: #0f172a;
+  --card-bg-light: #16223a;
+
+  /* Bull Gradient */
+  --bull-start: #06b6d4;
+  --bull-mid: #3b82f6;
+  --bull-end: #2563eb;
+
+  /* Arrow Accent */
+  --accent-orange: #f97316;
+  --accent-gold: #facc15;
+
+  /* Status */
+  --success: #22c55e;
+  --danger: #ef4444;
+
+  /* Text */
+  --text-main: #e5e7eb;
+  --text-muted: #94a3b8;
+
+  --border: rgba(255, 255, 255, 0.08);
+}
+
+/* ================= GLOBAL ================= */
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: radial-gradient(circle at 20% 10%,
+      #0b1220,
+      #020617 60%);
+}
+
+/* ================= MATERIAL FIX ================= */
+body {
+  font-family: "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+}
+
+/* Keep numbers slightly sharper */
+td,
+th {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Titles slightly stronger */
+h1,
+h2,
+h3 {
+  font-weight: 500;
+}
+
+.mat-icon,
+.material-icons {
+  font-family: 'Material Icons' !important;
+}
+
+/* ================= UTILITIES ================= */
+
+.card {
+  border-radius: 16px;
+  padding: 18px;
+  background: linear-gradient(45deg, black, transparent);
+  border: 3px solid rgb(15 69 202 / 31%);
+  color: var(--text-main);
+  transition: all 0.3s ease;
+
+  box-shadow:
+    0 0 8px rgba(15, 69, 202, 0.4),
+    0 0 20px rgba(15, 69, 202, 0.3),
+    0 0 40px rgba(15, 69, 202, 0.2),
+    0 10px 30px #0009,
+    inset 0 1px #ffffff0d;
+}
+
+.glow {
+  box-shadow: 0 0 12px rgba(30, 200, 255, 0.4);
+}
+
+/* ================= STATUS ================= */
+
+.status-running {
+  color: var(--success);
+}
+
+.status-stopped {
+  color: var(--danger);
+}
+
+/* ON (cyan / bull theme) */
+.toggle-on .mat-slide-toggle-bar .mat-slide-toggle-thumb {
+  background-color: #06b6d4 !important;
+  box-shadow: 0 0 10px rgba(6, 182, 212, 0.8);
+}
+
+.toggle-on .mat-slide-toggle-bar {
+  background-color: rgba(6, 182, 212, 0.4) !important;
+}
+
+/* OFF (orange theme) */
+.toggle-off .mat-slide-toggle-bar .mat-slide-toggle-thumb {
+  background-color: #f97316 !important;
+  box-shadow: 0 0 10px rgba(249, 115, 22, 0.9);
+}
+
+.toggle-off .mat-slide-toggle-bar {
+  background-color: rgba(249, 115, 22, 0.3) !important;
+}
+
+
+
+.mat-slide-toggle.mat-disabled {
+  opacity: 1 !important;
+}
+
+.mdc-switch.mdc-switch--disabled {
+  opacity: 1 !important;
+}
+
+@media (max-width: 600px) {
+  .mat-card {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  h2 {
+    font-size: 16px;
+  }
+
+  h3 {
+    font-size: 14px;
+  }
+}
+
+
+.mat-form-field-appearance-fill .mat-form-field-flex {
+  background: linear-gradient(45deg, #7dc8ff42, transparent);
+  color: deepskyblue !important;
+}

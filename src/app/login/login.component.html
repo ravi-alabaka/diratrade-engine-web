@@ -1,0 +1,56 @@
+<div class="login-container">
+
+    <mat-card class="login-card">
+
+        <div class="login-logo-container">
+            <img src="assets/logo/tradeflux_icon_256.png" class="login-logo" alt="TradeFlux Logo" />
+        </div>
+
+        <h1 class="title">TradeYan</h1>
+
+        <div class="subtitle">
+            Smart Trading Dashboard
+        </div>
+
+        <mat-form-field appearance="fill" class="full-width">
+            <mat-label>Username</mat-label>
+
+            <input matInput [(ngModel)]="username" autocomplete="username" />
+
+            <mat-icon matSuffix>
+                person
+            </mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="full-width">
+
+            <mat-label>Password</mat-label>
+
+            <input matInput [type]="hidePassword ? 'password' : 'text'" [(ngModel)]="password"
+                autocomplete="current-password" (keyup.enter)="login()" />
+
+            <button mat-icon-button matSuffix type="button" (click)="hidePassword = !hidePassword">
+
+                <mat-icon>
+                    {{ hidePassword ? 'visibility_off' : 'visibility' }}
+                </mat-icon>
+
+            </button>
+
+        </mat-form-field>
+
+        <button mat-raised-button class="login-btn" (click)="login()">
+
+            Login
+
+        </button>
+
+        <div class="error" *ngIf="error">
+
+            Invalid username or password
+
+        </div>
+
+    </mat-card>
+
+</div>

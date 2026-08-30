@@ -1,0 +1,83 @@
+<svg viewBox="0 0 240 120" xmlns="http://www.w3.org/2000/svg">
+
+  <defs>
+    <!-- Bull Gradient -->
+    <linearGradient id="bullGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="40%" stop-color="#06b6d4"/>
+      <stop offset="70%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+
+    <!-- Candle Green -->
+    <linearGradient id="candleUp" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4ade80"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+
+    <!-- Candle Orange -->
+    <linearGradient id="candleDown" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#facc15"/>
+    </linearGradient>
+
+    <!-- Arrow -->
+    <linearGradient id="arrowGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#facc15"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Candles -->
+  <rect x="135" y="40" width="6" height="18" rx="2" fill="url(#candleUp)" />
+  <rect x="150" y="30" width="6" height="28" rx="2" fill="url(#candleUp)" />
+  <rect x="165" y="35" width="6" height="22" rx="2" fill="url(#candleDown)" />
+  <rect x="180" y="25" width="6" height="32" rx="2" fill="url(#candleUp)" />
+
+  <!-- Arrow Curve -->
+  <path d="M140 55 Q175 20 220 12"
+        stroke="url(#arrowGradient)"
+        stroke-width="4"
+        fill="none" />
+
+  <!-- Arrow Head -->
+  <polygon points="220,12 210,18 214,4"
+           fill="url(#arrowGradient)" />
+
+  <!-- Bull Body -->
+  <path d="
+    M40 85
+    C55 60, 95 50, 130 60
+    C150 65, 150 90, 120 98
+    C90 105, 55 98, 40 85
+    Z"
+    fill="url(#bullGradient)" />
+
+  <!-- Bull Head -->
+  <path d="
+    M120 60
+    C135 55, 145 65, 138 78
+    C130 85, 115 80, 120 60
+    Z"
+    fill="url(#bullGradient)" />
+
+  <!-- Horn -->
+  <path d="M135 55 Q150 45 165 52"
+        stroke="#e5e7eb"
+        stroke-width="3"
+        fill="none" />
+
+  <!-- Tail -->
+  <path d="M42 82 Q20 70 30 60"
+        stroke="url(#bullGradient)"
+        stroke-width="3"
+        fill="none" />
+
+  <!-- Ground Motion -->
+  <path d="M60 100 Q90 110 130 100"
+        stroke="#1e40af"
+        stroke-width="3"
+        fill="none"
+        opacity="0.6"/>
+
+</svg>

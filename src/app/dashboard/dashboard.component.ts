@@ -11,6 +11,7 @@ import { ScannedStock } from '../model/scanned-stock';
 import { Position } from '../model/position';
 import { MockApiService } from '../mock-api.service';
 import { AppState } from '../model/app-state';
+import { LogEntry } from '../model/log-entry';
 import { WebSocketService } from '../web-socket';
 import { DailogComponent } from '../error-page/dailog-page.component';
 import { DailogData } from '../model/dailog-date';
@@ -28,7 +29,7 @@ export class DashboardComponent implements AfterViewInit {
   positionDS = new MatTableDataSource<Position>();
 
   stockColumns = ['symbol', 'price', 'scanTime', 'candleSize', 'lastTickTime'];
-  positionColumns = ['symbol', 'quantity', 'avgPrice', 'currentPrice', 'pnl', 'buildStage', 'sltp'];
+  positionColumns = ['symbol', 'quantity', 'avgPrice', 'currentPrice', 'pnlUnrealized', 'buildStage', 'sltp', 'pnlRealizedHarvestCount'];
 
 
   @ViewChild('stockPaginator') stockPaginator!: MatPaginator;
@@ -92,9 +93,12 @@ export class DashboardComponent implements AfterViewInit {
     // ?? Fix numeric sorting
     this.positionDS.sortingDataAccessor = (item, property) => {
       switch (property) {
-        case 'pnl': return parseFloat(item.pnl);
-        case 'ltp': return parseFloat(item.currentPrice);
-        default: return (item as any)[property];
+        case 'pnlUnrealized':
+          return parseFloat(item.pnlUnrealized || '0');
+        case 'ltp':
+          return parseFloat(item.currentPrice);
+        default:
+          return (item as any)[property];
       }
     };
   }
@@ -135,11 +139,14 @@ export class DashboardComponent implements AfterViewInit {
 
 
   loadMockData() {
+    const mockErrors = this.generateMockLogs('ERROR');
+    const mockWarnings = this.generateMockLogs('WARN');
+
     this.appState = {
       mode: 'LIVE',
       status: 'OK',
-      errors: [],
-      warnings: [],
+      errors: mockErrors,
+      warnings: mockWarnings,
 
       numberOfActiveStocks: 25,
       numberOfOpenPositons: 12,
@@ -178,9 +185,10 @@ export class DashboardComponent implements AfterViewInit {
           quantity: 10,
           buildStage: 'BUILDING',
           currentPrice: '2485.20',
-          pnl: '+347.00',
-          pnlPercent: '+1.42',
-          sltpInit: '2400',
+          pnlUnrealized: '+347.00',
+          pnlUnRPercent: '+1.42',
+          pnlRealized: '+120.00',
+          harvestCount: 3,
           sltpCurrent: '2445',
           target: '2520',
           holdingPeriod: 1
@@ -191,8 +199,10 @@ export class DashboardComponent implements AfterViewInit {
           quantity: 5,
           buildStage: 'COMPLETE',
           currentPrice: '3490.00',
-          pnl: '-150.00',
-          pnlPercent: '-0.85',
+          pnlUnrealized: '-150.00',
+          pnlUnRPercent: '-0.85',
+          pnlRealized: '-40.00',
+          harvestCount: 1,
           sltpInit: '3450',
           sltpCurrent: '3475',
           target: '3600',
@@ -204,8 +214,10 @@ export class DashboardComponent implements AfterViewInit {
           quantity: 15,
           buildStage: 'INITIAL',
           currentPrice: '1522.10',
-          pnl: '+245.25',
-          pnlPercent: '+1.08',
+          pnlUnrealized: '+245.25',
+          pnlUnRPercent: '+1.08',
+          pnlRealized: '+80.50',
+          harvestCount: 2,
           sltpInit: '1480',
           sltpCurrent: '1495',
           target: '1560',
@@ -217,8 +229,10 @@ export class DashboardComponent implements AfterViewInit {
           quantity: 8,
           buildStage: 'BUILDING',
           currentPrice: '1602.50',
-          pnl: '-140.00',
-          pnlPercent: '-1.08',
+          pnlUnrealized: '-140.00',
+          pnlUnRPercent: '-1.08',
+          pnlRealized: '-25.00',
+          harvestCount: 4,
           sltpInit: '1580',
           sltpCurrent: '1595',
           target: '1680',
@@ -230,8 +244,10 @@ export class DashboardComponent implements AfterViewInit {
           quantity: 20,
           buildStage: 'COMPLETE',
           currentPrice: '1012.30',
-          pnl: '+646.00',
-          pnlPercent: '+3.29',
+          pnlUnrealized: '+646.00',
+          pnlUnRPercent: '+3.29',
+          pnlRealized: '+155.25',
+          harvestCount: 2,
           sltpInit: '950',
           sltpCurrent: '990',
           target: '1050',
@@ -243,8 +259,10 @@ export class DashboardComponent implements AfterViewInit {
           quantity: 25,
           buildStage: 'BUILDING',
           currentPrice: '598.40',
-          pnl: '-290.00',
-          pnlPercent: '-1.90',
+          pnlUnrealized: '-290.00',
+          pnlUnRPercent: '-1.90',
+          pnlRealized: '-65.75',
+          harvestCount: 5,
           sltpInit: '590',
           sltpCurrent: '600',
           target: '640',
@@ -256,8 +274,10 @@ export class DashboardComponent implements AfterViewInit {
           quantity: 4,
           buildStage: 'INITIAL',
           currentPrice: '3255.00',
-          pnl: '+220.00',
-          pnlPercent: '+1.72',
+          pnlUnrealized: '+220.00',
+          pnlUnRPercent: '+1.72',
+          pnlRealized: '+30.00',
+          harvestCount: 1,
           sltpInit: '3100',
           sltpCurrent: '3180',
           target: '3350',
@@ -342,15 +362,46 @@ export class DashboardComponent implements AfterViewInit {
     this.stockDS.data = this.appState.activeStocks || [];
     this.positionDS.data = this.appState.positions || [];
 
+    // ? Also push into the shared state so the notifications badge/error-dashboard have data
+    this.backendService.updateBotHealth({ errors: mockErrors, warnings: mockWarnings });
+  }
+
+  private generateMockLogs(level: 'ERROR' | 'WARN'): LogEntry[] {
+    const symbols = ['RELIANCE', 'TCS', 'INFY', 'HDFCBANK', 'ICICIBANK', 'SBIN'];
+    const errorMessages = [
+      'Order placement failed: insufficient margin available for symbol RELIANCE at price 2485.20, please top up your trading account balance before retrying',
+      'Broker API connection timed out after 3 retries while fetching latest quote',
+      'Unable to parse tick data from market feed: malformed JSON payload received',
+      'Position reconciliation mismatch detected between local ledger and broker holdings'
+    ];
+    const warnMessages = [
+      'Price feed delayed by more than 5 seconds for symbol TCS, using last known tick',
+      'Order modification rejected by broker: price outside circuit limit, retrying with adjusted price band',
+      'Scanner took longer than expected to complete this cycle',
+      'SL/TP levels not updated for INFY due to stale candle data'
+    ];
+
+    const messages = level === 'ERROR' ? errorMessages : warnMessages;
+
+    return messages.map((message, i) => ({
+      symbol: symbols[i % symbols.length],
+      timestamp: new Date(Date.now() - i * 60000).toISOString(),
+      level,
+      message,
+      logger: 'com.tradeyantra.engine.OrderService',
+      thread: 'scheduler-pool-' + (i + 1),
+      exception: level === 'ERROR' ? 'java.lang.RuntimeException' : '',
+      stackTrace: level === 'ERROR' ? 'at com.tradeyantra.engine.OrderService.placeOrder(OrderService.java:' + (120 + i) + ')' : ''
+    }));
   }
 
   formatUptime(totalSeconds: number): string {
-	  const h = Math.floor(totalSeconds / 3600);
-	  const m = Math.floor((totalSeconds % 3600) / 60);
-	  const s = totalSeconds % 60;
+    const h = Math.floor(totalSeconds / 3600);
+    const m = Math.floor((totalSeconds % 3600) / 60);
+    const s = totalSeconds % 60;
 
-	  return `${h}h ${m}m ${s}s`;
-	}
+    return `${h}h ${m}m ${s}s`;
+  }
 }
 
 

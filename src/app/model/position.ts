@@ -2,12 +2,14 @@ export interface Position {
   symbol: string;
   avgPrice: number;
   quantity: number;
-  buildStage: string
+  buildStage: string;
   currentPrice: string;
-  pnl: string;
-  pnlPercent: string;
-  sltpInit: string;
+  sltpInit?: string;
   sltpCurrent: string;
   target: string;
-  holdingPeriod: number
+  holdingPeriod: number;
+  pnlUnrealized: string;
+  pnlUnRPercent: string;
+  pnlRealized: string;
+  harvestCount: number;
 }

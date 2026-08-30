@@ -25,10 +25,10 @@
             <!-- Message -->
             <ng-container matColumnDef="message">
                 <th mat-header-cell *matHeaderCellDef>Message</th>
-                <td mat-cell *matCellDef="let row">
+                <td mat-cell *matCellDef="let row" class="message-cell">
                     <mat-icon *ngIf="row.level==='ERROR'" color="warn">error</mat-icon>
                     <mat-icon *ngIf="row.level==='WARN'" color="accent">warning</mat-icon>
-                    {{ row.message }}
+                    <span class="message-text">{{ row.message }}</span>
                 </td>
             </ng-container>
 
@@ -68,10 +68,10 @@
             <!-- Message -->
             <ng-container matColumnDef="message">
                 <th mat-header-cell *matHeaderCellDef>Message</th>
-                <td mat-cell *matCellDef="let row">
+                <td mat-cell *matCellDef="let row" class="message-cell">
                     <mat-icon *ngIf="row.level==='ERROR'" color="warn">error</mat-icon>
                     <mat-icon *ngIf="row.level==='WARN'" color="accent">warning</mat-icon>
-                    {{ row.message }}
+                    <span class="message-text">{{ row.message }}</span>
                 </td>
             </ng-container>
 

@@ -8,7 +8,7 @@
             <div>
                 <h4>Mode</h4>
                 <h2>{{ appState?.mode }}</h2>
-				
+
             </div>
 
             <div>
@@ -20,7 +20,7 @@
                 <mat-icon *ngIf="!appState || appState?.status === 'NOK'" class="icon-nok">
                     block
                 </mat-icon>
-				<h3>{{ appState?.upTime }}</h3>
+                <h3>{{ appState?.upTime }}</h3>
             </div>
 
             <div>
@@ -300,14 +300,14 @@
                 </ng-container>
 
                 <!-- PnL -->
-                <ng-container matColumnDef="pnl">
-                    <th mat-header-cell *matHeaderCellDef mat-sort-header>PnL</th>
+                <ng-container matColumnDef="pnlUnrealized">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>PnL(U)</th>
                     <td mat-cell *matCellDef="let p">
-                        <span [ngClass]="{'profit': +p.pnl > 0, 'loss': +p.pnl < 0}">
-                            {{ p.pnl | currency:'INR':'symbol':'1.0-2' }}
+                        <span [ngClass]="{'profit': +p.pnlUnrealized > 0, 'loss': +p.pnlUnrealized < 0}">
+                            {{ p.pnlUnrealized }}
                         </span>
                         <div>
-                            {{ p?.pnlPercent | number:'1.2-2' }} %
+                            {{ p.pnlUnRPercent }} %
                         </div>
                     </td>
                 </ng-container>
@@ -321,10 +321,17 @@
                         </span>
                     </td>
                 </ng-container>
+
                 <ng-container matColumnDef="sltp">
                     <th mat-header-cell *matHeaderCellDef mat-sort-header>SLTP</th>
                     <td mat-cell *matCellDef="let p">
-                        {{ p.sltpInit}} | {{p.sltpCurrent}}
+                        {{ p.sltpCurrent ?? '-' }}
+                    </td>
+                </ng-container>
+                <ng-container matColumnDef="pnlRealizedHarvestCount">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>PnL(R)|HC</th>
+                    <td mat-cell *matCellDef="let p">
+                        {{ p.pnlRealized ?? '-' }} | {{ p.harvestCount ?? '-' }}
                     </td>
                 </ng-container>
                 <tr mat-header-row *matHeaderRowDef="positionColumns"></tr>

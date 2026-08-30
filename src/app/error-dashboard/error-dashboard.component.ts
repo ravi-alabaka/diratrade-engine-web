@@ -85,11 +85,18 @@ export class ErrorDashboardComponent implements OnInit {
     return new Date(ts).toLocaleTimeString();
   }
 
-  // ?? Open dialog
+  // ?? Open dialog with the full message text
   openDetails(row: LogEntry) {
+    const isError = row.level === 'ERROR';
     this.dialog.open(DailogComponent, {
       width: '750px',
-      data: row,
+      data: {
+        title: isError ? 'Error Details' : 'Warning Details',
+        msg: row.message,
+        icon: isError ? 'error' : 'warning',
+        type: isError ? 'error' : 'warning',
+        showCancel: false
+      },
     });
   }
 

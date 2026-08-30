@@ -1,0 +1,41 @@
+<header class="topbar">
+    <div class="nav-left">
+        <div class="logo-container">
+            <div class="live-indicator">
+                <button class="logo-btn" matTooltip="Go to Dashboard" (click)="navigate('')">
+                    <img src="assets/logo/tradeflux_icon_256.png" class="live-icon" [class.live-on]="botRunning$ | async"
+                        [class.live-off]="!(botRunning$ | async)" />
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="nav-center center-content">
+        <span class="app-title">Welcome to Trade Yantra</span>
+    </div>
+
+    <div class="nav-right">
+        <button mat-icon-button class="icon-btn" (click)="navigate('settings')">
+            <mat-icon>settings</mat-icon>
+        </button>
+
+        <button mat-icon-button class="icon-btn" [disabled]="botRunning$ | async" (click)="startBot()">
+            <mat-icon class="success">play_arrow</mat-icon>
+        </button>
+
+        <button mat-icon-button class="icon-btn" [disabled]="!(botRunning$ | async)" (click)="stopBot()">
+            <mat-icon class="danger">stop</mat-icon>
+        </button>
+
+        <button mat-icon-button class="icon-btn" matBadgeColor="warn" [matBadge]="errorCount$ | async"
+            [matBadgeHidden]="(errorCount$ | async) === 0" (click)="navigate('error-dashboard')">
+            <mat-icon>notifications</mat-icon>
+        </button>
+    </div>
+</header>
+
+<app-spinner class="loading-bar" [isLoading]="showLoading"></app-spinner>
+
+<main class="app-content" (click)="refreshData()">
+    <router-outlet></router-outlet>
+</main>

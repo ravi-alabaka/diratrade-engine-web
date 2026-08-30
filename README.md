@@ -2,6 +2,26 @@
 
 This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 13.1.4.
 
+## Current Working Versions
+
+This is the confirmed working stack — do not upgrade Node/Angular beyond these
+without re-validating `ng serve`/`ng build`:
+
+| Package/Tool                        | Version   |
+| ------------------------------------ | --------- |
+| Node.js                              | 14.x      |
+| Angular CLI                          | 13.1.4    |
+| Angular (`@angular/*`)               | ~13.1.0   |
+| `@angular-devkit/build-angular`      | ~13.3.11  |
+| `rxjs`                               | ~7.4.0    |
+| `typescript`                         | ~4.5.2    |
+| `zone.js`                            | ~0.11.4   |
+
+> **Note:** `package.json` and `angular.json` are pinned to this Angular 13 stack
+> (legacy `browser`/`browserTarget` builder, `defaultProject` set). A prior attempt
+> to move to Node 24/Angular 22 broke `ng serve` and was reverted — stick to Node 14
+> and these versions unless a full, verified re-upgrade is done.
+
 ## Development server
 
 Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.

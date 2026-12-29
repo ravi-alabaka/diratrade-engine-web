@@ -1,0 +1,107 @@
+<div class="dialog-heading">
+  <div>
+    <p class="eyebrow">POSITION DETAILS</p>
+    <h2 mat-dialog-title>{{ position.symbol }}</h2>
+  </div>
+  <button mat-icon-button mat-dialog-close class="close-icon" aria-label="Close position details"><mat-icon>close</mat-icon></button>
+</div>
+
+<mat-dialog-content class="position-content" [attr.aria-busy]="loading">
+  <p *ngIf="loading" role="status" class="message">Loading position history…</p>
+  <div *ngIf="error" role="alert" class="error message">
+    <p>{{ error }}</p>
+    <button mat-stroked-button (click)="load()" *ngIf="position.entryTime">Try again</button>
+  </div>
+
+  <ng-container *ngIf="details as d">
+    <div class="context-line">
+      <span class="tag" [class.tag-success]="d.status === 'OPEN'">{{ label(d.status) }}</span>
+      <span class="management-mode">{{ label(d.managementMode) }}</span>
+      <span class="tag" [class.tag-success]="d.buildStage === 'FULLY_BUILT'">{{ label(d.buildStage) }}</span>
+    </div>
+    <div class="snapshot">
+      <p>Snapshot: <span>{{ d.asOf | date:'dd MMM yyyy, HH:mm:ss':'+0530' }} IST</span><small>{{ d.ageBasis }}</small></p>
+      <button mat-button (click)="load()" aria-label="Refresh position details">Refresh</button>
+    </div>
+
+    <section aria-labelledby="position-summary">
+      <h3 id="position-summary">Position summary</h3>
+      <dl class="detail-grid">
+        <div><dt>Entry recorded</dt><dd>{{ d.entryTime | date:'dd MMM yyyy, HH:mm:ss':'+0530' }}</dd></div>
+        <div><dt>Position age</dt><dd>{{ age(d.ageMinutes) }} <small>elapsed calendar time</small></dd></div>
+        <div><dt>Record created</dt><dd>{{ (d.createdAt | date:'dd MMM yyyy, HH:mm:ss':'+0530') || 'Not recorded' }}</dd></div>
+        <div><dt>Last record update</dt><dd>{{ (d.updatedAt | date:'dd MMM yyyy, HH:mm:ss':'+0530') || 'Not recorded' }}</dd></div>
+        <div *ngIf="d.exitTime"><dt>Exit recorded</dt><dd>{{ d.exitTime | date:'dd MMM yyyy, HH:mm:ss':'+0530' }}</dd></div>
+        <div><dt>Original / remaining shares</dt><dd>{{ d.originalQuantity ?? '—' }} / {{ d.quantity }}</dd></div>
+        <div><dt>Entry / average price</dt><dd>{{ (d.entryPrice | currency:'INR') || '—' }} / {{ d.averagePrice | currency:'INR' }}</dd></div>
+        <div><dt>Last market price</dt><dd class="highlight">{{ (d.currentPrice | currency:'INR') || '—' }}</dd></div>
+        <div><dt>Original / remaining capital</dt><dd>{{ (d.originalCapital | currency:'INR') || '—' }} / {{ d.remainingCapital | currency:'INR' }}</dd></div>
+        <div *ngIf="d.strategyName"><dt>Entry strategy</dt><dd>{{ d.strategyName }}</dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="position-pnl">
+      <h3 id="position-pnl">Performance &amp; exits</h3>
+      <dl class="detail-grid">
+        <div><dt>Realized P&amp;L · gross</dt><dd [class.profit]="d.realizedGrossPnl > 0" [class.loss]="d.realizedGrossPnl < 0">{{ d.realizedGrossPnl | currency:'INR' }}</dd></div>
+        <div><dt>Unrealized P&amp;L · gross</dt><dd [class.profit]="d.unrealizedGrossPnl !== null && d.unrealizedGrossPnl > 0" [class.loss]="d.unrealizedGrossPnl !== null && d.unrealizedGrossPnl < 0">{{ (d.unrealizedGrossPnl | currency:'INR') || '—' }}</dd></div>
+        <div><dt>Estimated campaign net</dt><dd [class.profit]="d.estimatedNetPnl !== null && d.estimatedNetPnl > 0" [class.loss]="d.estimatedNetPnl !== null && d.estimatedNetPnl < 0">{{ (d.estimatedNetPnl | currency:'INR') || '—' }}</dd></div>
+        <div><dt>Recorded transaction costs</dt><dd>{{ (d.transactionCosts | currency:'INR') || 'Not recorded' }}</dd></div>
+        <div><dt>Profit bookings with fills</dt><dd>{{ d.profitHarvestCount }}</dd></div>
+        <div><dt>Recorded sells / shares sold</dt><dd>{{ d.confirmedSellOrders }} / {{ d.confirmedSoldQuantity }}</dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="position-protection">
+      <h3 id="position-protection">Protection</h3>
+      <dl class="detail-grid">
+        <div><dt>SL1 / original SL2</dt><dd>{{ (d.protection.firstStop | currency:'INR') || '—' }} / {{ (d.protection.finalStop | currency:'INR') || '—' }}</dd></div>
+        <div><dt>Active protection level</dt><dd class="highlight">{{ (d.protection.activeStop | currency:'INR') || '—' }}</dd></div>
+        <div><dt>SL1 reduction · filled / original plan</dt><dd>{{ d.protection.confirmedDefensiveQuantity ?? '—' }} / {{ d.protection.plannedDefensiveQuantity ?? '—' }}</dd></div>
+        <div><dt>Fixed runner / hourly structural stop</dt><dd>{{ (d.protection.initialRunnerProtection | currency:'INR') || '—' }} / {{ (d.protection.hourlyStructuralStop | currency:'INR') || '—' }}</dd></div>
+      </dl>
+      <p class="muted">{{ d.protection.stopConfirmation }}</p>
+      <p class="muted" *ngIf="d.profitManagement?.runnerActive">SL1 was retired when runner management activated. The original SL2 remains in place.</p>
+      <p *ngIf="d.protection.pendingExitReason" class="pending">Pending action: {{ label(d.protection.pendingExitReason) }}</p>
+    </section>
+
+    <section *ngIf="d.profitManagement as p" aria-labelledby="position-profit">
+      <h3 id="position-profit">Profit management</h3>
+      <dl class="detail-grid">
+        <div><dt>Profit monitoring</dt><dd [class.highlight]="p.monitoringActivated">{{ p.monitoringActivated ? 'Activated' : 'Waiting for activation' }}</dd></div>
+        <div><dt>Peak completed-close gain / harvest floor</dt><dd>{{ p.peakCloseGainPercent | number:'1.2-2' }}% / {{ p.harvestFloorPercent > 0 ? (p.harvestFloorPercent | number:'1.2-2') + '%' : 'Not set' }}</dd></div>
+        <div><dt>Profit harvest · filled / planned</dt><dd>{{ p.confirmedQuantity }} / {{ p.plannedQuantity }}</dd></div>
+        <div><dt>Harvest average fill / gross profit</dt><dd>{{ (p.averageFillPrice | currency:'INR') || '—' }} / {{ p.realizedGrossPnl | currency:'INR' }}</dd></div>
+        <div><dt>Harvest trigger</dt><dd>{{ label(p.triggerReason) }}</dd></div>
+        <div><dt>Harvest completed</dt><dd>{{ (p.completedAt | date:'dd MMM yyyy, HH:mm:ss':'+0530') || 'Not completed' }}</dd></div>
+        <div><dt>Runner</dt><dd [class.highlight]="p.runnerActive && d.status !== 'CLOSED'">{{ d.status === 'CLOSED' ? 'Position closed' : p.runnerActive ? 'Active' : 'Not active' }}</dd></div>
+        <div><dt>Runner activated</dt><dd>{{ (p.runnerActivatedAt | date:'dd MMM yyyy, HH:mm:ss':'+0530') || '—' }}</dd></div>
+        <div><dt>Last hourly review</dt><dd>{{ (p.lastHourlyReview | date:'dd MMM yyyy, HH:mm:ss':'+0530') || '—' }}</dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="position-history">
+      <h3 id="position-history">Order &amp; exit history <span class="count">{{ d.activities.length }}</span></h3>
+      <p *ngIf="!d.activities.length" class="message">No order history is recorded for this entry.</p>
+      <div class="history-scroll" *ngIf="d.activities.length" tabindex="0" aria-label="Position order history; scroll horizontally for more columns">
+        <table class="history-table">
+          <caption class="sr-only">Orders associated with this position entry. Filled quantities reflect confirmed execution.</caption>
+          <thead><tr><th scope="col">Time · IST</th><th scope="col">Action / reason</th><th scope="col">Status</th><th scope="col" class="numeric">Filled / requested</th><th scope="col" class="numeric">Price</th><th scope="col" class="numeric">Confirmed value</th></tr></thead>
+          <tbody>
+            <tr *ngFor="let a of d.activities">
+              <td>{{ (eventTime(a) | date:'dd MMM yyyy, HH:mm:ss':'+0530') || '—' }}<small>{{ a.fillTime ? 'Last confirmed fill' : a.decisionTime ? 'Decision time' : 'Signal time' }}</small></td>
+              <td><strong>{{ a.side }} · {{ label(a.category) }}</strong><small>{{ label(a.reason) }}</small><small *ngIf="a.brokerOrderId">Broker order {{ a.brokerOrderId }}</small></td>
+              <td><span class="tag" [class.tag-success]="a.status === 'FILLED'" [class.tag-error]="a.status === 'FAILED'" [class.pending]="a.status === 'PARTIAL' || a.status === 'OPEN' || a.status === 'NEW' || a.status === 'SENT'">{{ label(a.status) }}</span></td>
+              <td class="numeric">{{ a.filledQuantity }} / {{ a.requestedQuantity }}</td>
+              <td class="numeric">{{ ((a.averageFillPrice ?? a.referencePrice) | currency:'INR') || '—' }}<small>{{ a.averageFillPrice !== null ? 'Confirmed average' : 'Reference only' }}</small></td>
+              <td class="numeric">{{ (a.confirmedValue | currency:'INR') || '—' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <ul class="notes"><li *ngFor="let note of d.notes">{{ note }}</li></ul>
+  </ng-container>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end"><button mat-stroked-button mat-dialog-close>Close</button></mat-dialog-actions>

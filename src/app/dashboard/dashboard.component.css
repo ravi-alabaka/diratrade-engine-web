@@ -1,4 +1,8 @@
 /* ================= LAYOUT ================= */
+.position-link { color: #67e8f9; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+.position-link:hover { color: #a5f3fc; }
+.position-link:focus-visible { outline: 2px solid #67e8f9; outline-offset: 4px; border-radius: 2px; }
+.position-help { color: var(--text-muted); font-size: .875rem; }
 
 .dashboard-grid {
   display: grid;

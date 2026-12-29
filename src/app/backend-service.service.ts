@@ -5,6 +5,7 @@ import { distinctUntilChanged, map, shareReplay } from 'rxjs/operators';
 import { AppState } from './model/app-state';
 import { KiteSettings } from './model/app-settings';
 import { Position } from './model/position';
+import { PositionDetails } from './model/position-details';
 import { ScannedStock } from './model/scanned-stock';
 
 @Injectable({ providedIn: 'root' })
@@ -99,6 +100,12 @@ export class BackendServiceService {
     this.http.get<Position[]>(this.url + '/app-positions').subscribe({
       next: positions => this.updateBotHealth({ positions }),
       error: err => console.error(err)
+    });
+  }
+
+  getPositionDetails(symbol: string, entryTime: string) {
+    return this.http.get<PositionDetails>(this.url + '/positions/' + encodeURIComponent(symbol) + '/details', {
+      params: { entryTime }
     });
   }
 

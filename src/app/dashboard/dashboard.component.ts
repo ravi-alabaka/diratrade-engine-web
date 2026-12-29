@@ -15,6 +15,7 @@ import { LogEntry } from '../model/log-entry';
 import { WebSocketService } from '../web-socket';
 import { DailogComponent } from '../error-page/dailog-page.component';
 import { DailogData } from '../model/dailog-date';
+import { PositionDetailsComponent } from '../position-details/position-details.component';
 
 @Component({
   selector: 'app-dashboard',
@@ -40,7 +41,9 @@ export class DashboardComponent implements AfterViewInit {
 
   constructor(private mock: MockApiService, private backendService: BackendServiceService, private websocket: WebSocketService
     , private route: ActivatedRoute, private dialog: MatDialog
-  ) { }
+  ) {
+    
+   }
 
 
   ngOnInit(): void {
@@ -52,7 +55,7 @@ export class DashboardComponent implements AfterViewInit {
     // ? Subscribe to state
     this.backendService.botHealthState$.subscribe((state: AppState | null) => {
       if (!state) return;
-
+      
       this.appState = state;
 
       this.stockDS.data = state.activeStocks || [];
@@ -67,7 +70,7 @@ export class DashboardComponent implements AfterViewInit {
         this.onKiteLoginError();
       }
     });
-    // this.loadMockData();
+      // this.loadMockData();  
   }
   onKiteLoginSuccess() {
 
@@ -114,6 +117,19 @@ export class DashboardComponent implements AfterViewInit {
       console.log('Dialog closed with result:', result);
       // ? Trigger refresh only if action was successful
       this.backendService.refreshBotHealth();
+    });
+  }
+
+  openPositionDetails(event: Event, position: Position): void {
+    event.preventDefault();
+    this.dialog.open(PositionDetailsComponent, {
+      width: '1060px',
+      maxWidth: '96vw',
+      maxHeight: '94vh',
+      panelClass: 'position-details-dialog',
+      data: position,
+      ariaLabel: position.symbol + ' position details',
+      restoreFocus: true
     });
   }
 
@@ -288,72 +304,72 @@ export class DashboardComponent implements AfterViewInit {
         {
           symbol: 'RELIANCE',
           price: 2485.20,
-          scanTime: '09:20:15',
+          scanTime: '2026-09-19T09:20:15',
           candleSize: 1,
-          lastTickTime: '09:20:14'
+          lastTickTime: '2026-09-19T09:20:14'
         },
         {
           symbol: 'TCS',
           price: 3490.00,
-          scanTime: '09:20:10',
+          scanTime: '2026-09-19T09:20:10',
           candleSize: 1,
-          lastTickTime: '09:20:09'
+          lastTickTime: '2026-09-19T09:20:09'
         },
         {
           symbol: 'INFY',
           price: 1522.10,
-          scanTime: '09:20:18',
+          scanTime: '2026-09-19T09:20:18',
           candleSize: 1,
-          lastTickTime: '09:20:17'
+          lastTickTime: '2026-09-19T09:20:17'
         },
         {
           symbol: 'HDFCBANK',
           price: 1602.50,
-          scanTime: '09:20:05',
+          scanTime: '2026-09-19T09:20:05',
           candleSize: 1,
-          lastTickTime: '09:20:04'
+          lastTickTime: '2026-09-19T09:20:04'
         },
         {
           symbol: 'ICICIBANK',
           price: 1012.30,
-          scanTime: '09:20:12',
+          scanTime: '2026-09-19T09:20:12',
           candleSize: 1,
-          lastTickTime: '09:20:11'
+          lastTickTime: '2026-09-19T09:20:11'
         },
         {
           symbol: 'SBIN',
           price: 598.40,
-          scanTime: '09:20:22',
+          scanTime: '2026-09-19T09:20:22',
           candleSize: 1,
-          lastTickTime: '09:20:21'
+          lastTickTime: '2026-09-19T09:20:21'
         },
         {
           symbol: 'LT',
           price: 3255.00,
-          scanTime: '09:20:08',
+          scanTime: '2026-09-19T09:20:08',
           candleSize: 1,
-          lastTickTime: '09:20:07'
+          lastTickTime: '2026-09-19T09:20:07'
         },
         {
           symbol: 'AXISBANK',
           price: 1125.60,
-          scanTime: '09:20:25',
+          scanTime: '2026-09-19T09:20:25',
           candleSize: 1,
-          lastTickTime: '09:20:24'
+          lastTickTime: '2026-09-19T09:20:24'
         },
         {
           symbol: 'BAJFINANCE',
           price: 7205.50,
-          scanTime: '09:20:30',
+          scanTime: '2026-09-19T09:20:30',
           candleSize: 1,
-          lastTickTime: '09:20:29'
+          lastTickTime: '2026-09-19T09:20:29'
         },
         {
           symbol: 'ITC',
           price: 435.75,
-          scanTime: '09:20:35',
+          scanTime: '2026-09-19T09:20:35',
           candleSize: 1,
-          lastTickTime: '09:20:34'
+          lastTickTime: '2026-09-19T09:20:34'
         }
       ]
 

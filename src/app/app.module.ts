@@ -27,6 +27,7 @@ import { LoginComponent } from './login/login.component';
 import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
 import { SettingsComponent } from './settings/settings.component';
 import { SpinnerComponent } from './spinner/spinner.component';
+import { PositionDetailsComponent } from './position-details/position-details.component';
 
 @NgModule({
   declarations: [
@@ -37,7 +38,8 @@ import { SpinnerComponent } from './spinner/spinner.component';
     LoginComponent,
     PageNotFoundComponent,
     SettingsComponent,
-    SpinnerComponent
+    SpinnerComponent,
+    PositionDetailsComponent
   ],
   imports: [
     BrowserModule,

@@ -1,0 +1,51 @@
+:host { display: flex; flex-direction: column; min-width: 0; max-height: 90vh; color: var(--text-main); color-scheme: dark; font-size: .9375rem; line-height: 1.5; }
+.dialog-heading, .position-content, .mat-dialog-actions { box-sizing: border-box; padding: 20px 28px; }
+.dialog-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-shrink: 0; border-bottom: 1px solid var(--border); }
+.eyebrow { margin: 0 0 4px; color: var(--bull-start); font-size: .75rem; font-weight: 600; letter-spacing: .1em; }
+.dialog-heading h2 { margin: 0; color: #67e8f9; font-size: 1.7rem; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.close-icon { flex-shrink: 0; color: var(--text-muted); }
+.close-icon:hover, .snapshot button { color: #67e8f9; }
+.position-content.mat-dialog-content { flex: 1 1 auto; min-height: 0; max-height: none; margin: 0; overflow: auto; }
+.context-line { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+.management-mode { color: var(--text-muted); font-size: .8125rem; }
+.snapshot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin: 16px 0 20px; }
+.snapshot p { margin: 0; }
+.snapshot span { color: var(--text-main); }
+.snapshot, .muted, .notes { color: var(--text-muted); font-size: .8125rem; line-height: 1.6; }
+section { padding: 22px 0 12px; border-top: 1px solid var(--border); }
+section h3 { margin: 0 0 12px; color: var(--bull-start); font-size: 1.125rem; font-weight: 500; letter-spacing: .3px; }
+.detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; margin: 0; }
+.detail-grid > div { min-width: 0; padding: 12px 0; border-bottom: 1px solid var(--border); }
+dt { min-height: 1.4em; margin-bottom: 4px; color: var(--text-muted); font-size: .8125rem; line-height: 1.4; }
+dd { margin: 0; color: var(--text-main); overflow-wrap: anywhere; font-weight: 500; font-variant-numeric: tabular-nums; }
+small { display: block; margin-top: 4px; color: var(--text-muted); font-size: .75rem; font-weight: 400; }
+.highlight { color: #67e8f9; }
+.tag { display: inline-block; padding: 3px 10px; border-radius: 12px; background: rgba(148, 163, 184, .12); color: var(--text-main); font-size: .75rem; font-weight: 600; line-height: 1.5; white-space: nowrap; }
+.tag-success { background: var(--success); color: #fff; }
+.tag-error { background: rgba(239, 68, 68, .15); color: var(--danger); }
+.pending { color: var(--accent-gold); }
+.profit { color: var(--success); }
+.loss, .error { color: var(--danger); }
+.message { margin: 0; padding: 20px 0; }
+.count { margin-left: 6px; color: var(--text-muted); font-size: .875rem; }
+.history-scroll { overflow-x: auto; margin: 16px 0 8px; border: 1px solid var(--border); border-radius: 12px; }
+.history-table { border-collapse: collapse; width: 100%; min-width: 800px; font-size: .8125rem; text-align: left; }
+th { color: var(--text-muted); background: var(--bg-secondary); font-weight: 500; white-space: nowrap; }
+th, td { padding: 14px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+td strong { color: #67e8f9; font-weight: 500; }
+.numeric { text-align: right; white-space: nowrap; }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: rgba(6, 182, 212, .06); }
+.notes { margin: 16px 0 0; padding-left: 18px; }
+.notes li { margin-bottom: 8px; overflow-wrap: anywhere; }
+.mat-dialog-actions { flex-shrink: 0; justify-content: flex-end; min-height: 0; margin: 0; border-top: 1px solid var(--border); }
+.mat-dialog-actions button { color: #67e8f9; border-color: rgba(6, 182, 212, .4); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+button:focus-visible, .history-scroll:focus-visible { outline: 2px solid #67e8f9; outline-offset: 3px; }
+@media (min-width: 641px) and (max-width: 900px) { dt { min-height: 2.8em; } }
+@media (max-width: 640px) {
+  .dialog-heading, .position-content, .mat-dialog-actions { padding: 16px; }
+  .detail-grid { grid-template-columns: 1fr; }
+  dt { min-height: 0; }
+  .dialog-heading h2 { font-size: 1.5rem; }
+}

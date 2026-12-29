@@ -1,4 +1,5 @@
 export interface Position {
+  entryTime?: string;
   symbol: string;
   avgPrice: number;
   quantity: number;

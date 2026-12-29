@@ -3,6 +3,7 @@ import { Component, HostListener, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
+import { take } from 'rxjs/operators';
 import { BackendServiceService } from './backend-service.service';
 import { DailogComponent } from './error-page/dailog-page.component';
 import { WebSocketService } from './web-socket';
@@ -74,19 +75,27 @@ export class AppComponent implements OnInit {
       if (!confirmed) return;
 
       this.showLoading = true;
-      this.backendService.startBot({}).subscribe({
-        next: res => {
-          if (res === 'Bot started') {
-            setTimeout(() => {
-              this.showLoading = false;
-              this.openDialog({ title: 'Confirmation', msg: 'Bot Start Initiated Succesfully!', showCancel: false });
-            }, 2000);
-          }
-        },
-        error: err => {
-          setTimeout(() => { this.showLoading = false; }, 500);
-          setTimeout(() => this.openDialog({ title: 'Error', msg: JSON.stringify(err), showCancel: false }), 2000);
+      this.backendService.botHealthState$.pipe(take(1)).subscribe(state => {
+        const isOffline = state?.mode === 'OFFLINE';
+
+        if (isOffline) {
+          setTimeout(() => { this.showLoading = false; }, 2000);
         }
+
+        this.backendService.startBot({}).subscribe({
+          next: res => {
+            if (res === 'Bot started' && !isOffline) {
+              setTimeout(() => {
+                this.showLoading = false;
+                this.openDialog({ title: 'Confirmation', msg: 'Bot Start Initiated Succesfully!', showCancel: false });
+              }, 2000);
+            }
+          },
+          error: err => {
+            setTimeout(() => { this.showLoading = false; }, 2000);
+            setTimeout(() => this.openDialog({ title: 'Error', msg: JSON.stringify(err), showCancel: false }), 2000);
+          }
+        });
       });
     });
   }
